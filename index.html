@@ -1,0 +1,1254 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasbih Pro</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+body {
+  background: #061712;
+  color: white;
+}
+
+.app {
+  max-width: 430px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 20px;
+  padding-bottom: 100px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  font-size: 25px;
+  color: #5ee7b5;
+  font-weight: bold;
+}
+
+.logo i {
+  color: #5ee7b5;
+  margin-left: 5px;
+}
+
+.logo span {
+  color: #4d9dff;
+}
+
+.header-icon {
+  font-size: 27px;
+  color: #5ee7b5;
+  background: #102c25;
+  border: 1px solid #21483b;
+  padding: 12px;
+  border-radius: 15px;
+}
+
+.card {
+  background: #102c25;
+  border: 1px solid #21483b;
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+h2 {
+  margin-bottom: 18px;
+  color: #5ee7b5;
+}
+
+h3 {
+  margin-bottom: 15px;
+}
+
+.zikr {
+  text-align: center;
+  font-size: 27px;
+  color: #5ee7b5;
+  margin: 20px 0;
+  line-height: 1.8;
+}
+
+.counter {
+  text-align: center;
+  font-size: 65px;
+  font-weight: bold;
+}
+
+.goal {
+  text-align: center;
+  color: #92b4a4;
+  margin: 12px 0;
+}
+
+.tap {
+  display: block;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 25px auto;
+  border: 8px solid #245c47;
+  background: linear-gradient(#43c78d,#14633f);
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #43c78d22;
+  transition: .15s;
+}
+
+.tap i {
+  font-size: 65px;
+  color: #e2fff2;
+  text-shadow: 0 0 20px #5ee7b5;
+}
+
+.tap:active {
+  transform: scale(.94);
+}
+
+button {
+  cursor: pointer;
+}
+
+.btn {
+  border: none;
+  background: #2a7654;
+  color: white;
+  padding: 13px;
+  border-radius: 12px;
+  margin: 5px;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #39966a;
+}
+
+.input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  background: #071c15;
+  border: 1px solid #315b49;
+  color: white;
+  border-radius: 12px;
+}
+
+.item {
+  padding: 17px;
+  background: #102c25;
+  border: 1px solid #21483b;
+  border-radius: 15px;
+  margin-bottom: 12px;
+}
+
+.rank {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: .3s;
+}
+
+.rank:hover {
+  border-color: #5ee7b5;
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  background: #215b42;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 430px;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+  background: #10271f;
+  border-top: 1px solid #28513d;
+  padding: 12px 0;
+  z-index: 10;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #8ba99b;
+  font-size: 13px;
+}
+
+nav button.active {
+  color: #5ee7b5;
+}
+
+nav i {
+  transition: .3s;
+}
+
+nav button.active i {
+  color: #5ee7b5;
+  transform: translateY(-3px);
+}
+
+nav span {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.center {
+  text-align: center;
+}
+
+.small {
+  color: #91ad9e;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Progress */
+
+.progress {
+  height: 7px;
+  background: #24483a;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #5ee7b5;
+  transition: .3s;
+}
+
+/* Statistics */
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  background: #071c15;
+  padding: 16px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.stat i {
+  color: #5ee7b5;
+  font-size: 22px;
+}
+
+.stat b {
+  display: block;
+  color: #5ee7b5;
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+/* Ranking tabs */
+
+.tabs {
+  display: flex;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px 5px;
+  border: 1px solid #315b49;
+  background: #102c25;
+  color: #a4c2b2;
+  border-radius: 12px;
+}
+
+.tab.active {
+  background: #2a7654;
+  color: white;
+  border-color: #5ee7b5;
+}
+
+/* Top 3 */
+
+.top3 {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 25px 0;
+}
+
+.top-user {
+  width: 32%;
+  text-align: center;
+  border-radius: 18px;
+  padding: 12px 5px;
+  background: linear-gradient(160deg,#193c2e,#0c2119);
+  border: 1px solid #315b45;
+  animation: rise .5s ease;
+  overflow: hidden;
+}
+
+.first {
+  height: 190px;
+  border-color: #e7bd45;
+  background: linear-gradient(160deg,#59491b,#193323);
+}
+
+.second {
+  height: 155px;
+  border-color: #b8c4ce;
+}
+
+.third {
+  height: 140px;
+  border-color: #c98751;
+}
+
+.crown {
+  font-size: 27px;
+}
+
+.top-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #25573e;
+  margin: 8px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+}
+
+.top-name {
+  font-size: 12px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.top-count {
+  color: #5ee7b5;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.ranknum {
+  color: #5ee7b5;
+  font-size: 19px;
+  font-weight: bold;
+  min-width: 28px;
+}
+
+.fake {
+  font-size: 10px;
+  color: #729786;
+  margin-top: 5px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div>
+    <div class="logo">
+      <i class="fa-solid fa-moon"></i>
+      TASBIH <span>PRO</span>
+    </div>
+    <div class="small">زیکر و ئارامی دڵ</div>
+  </div>
+
+  <div class="header-icon">
+    <i class="fa-solid fa-kaaba"></i>
+  </div>
+</header>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+<div class="card center">
+
+<h2>
+<i class="fa-solid fa-hands-praying"></i>
+تەزبیحی دیجیتاڵی
+</h2>
+
+<div class="zikr" id="zikr">
+سُبْحَانَ اللَّهِ
+</div>
+
+<div class="counter" id="count">0</div>
+
+<div class="goal">
+ئامانج: <span id="target">33</span>
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<button class="tap" onclick="tasbih()">
+<i class="fa-solid fa-circle-dot"></i>
+</button>
+
+<button class="btn" onclick="resetCount()">
+<i class="fa-solid fa-rotate-left"></i>
+سفر
+</button>
+
+<button class="btn" onclick="setGoal()">
+<i class="fa-solid fa-bullseye"></i>
+ئامانج
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>
+<i class="fa-solid fa-list"></i>
+زیکرەکان
+</h3>
+
+<div class="item" onclick="chooseZikr('سُبْحَانَ اللَّهِ')">
+<i class="fa-solid fa-circle-check"></i>
+سبحان الله
+</div>
+
+<div class="item" onclick="chooseZikr('الْحَمْدُ لِلَّهِ')">
+<i class="fa-solid fa-heart"></i>
+الحمد لله
+</div>
+
+<div class="item" onclick="chooseZikr('اللَّهُ أَكْبَرُ')">
+<i class="fa-solid fa-star"></i>
+الله أكبر
+</div>
+
+<div class="item" onclick="chooseZikr('أَسْتَغْفِرُ اللَّهَ')">
+<i class="fa-solid fa-hands-praying"></i>
+أستغفر الله
+</div>
+
+<div class="item" onclick="chooseZikr('لَا إِلَهَ إِلَّا اللَّهُ')">
+<i class="fa-solid fa-mosque"></i>
+لا إله إلا الله
+</div>
+
+<div class="item" onclick="chooseZikr('اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ')">
+<i class="fa-solid fa-heart"></i>
+اللهم صل على محمد
+</div>
+
+</div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section class="page" id="profile">
+
+<div class="card center">
+
+<h2>
+<i class="fa-solid fa-user"></i>
+پڕۆفایل
+</h2>
+
+<div class="avatar" id="avatar" style="margin:auto">
+<i class="fa-solid fa-user"></i>
+</div>
+
+<h3 id="username">میوان</h3>
+
+<p class="small">ئەکاونتی بەکارهێنەر</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+<i class="fa-solid fa-chart-simple"></i>
+ئاماری زیکر
+</h3>
+
+<div class="stats">
+
+<div class="stat">
+<i class="fa-solid fa-calendar-day"></i>
+<p>زیکری ئەمڕۆ</p>
+<b id="mycount">0</b>
+</div>
+
+<div class="stat">
+<i class="fa-solid fa-infinity"></i>
+<p>کۆی گشتی</p>
+<b id="mytotal">0</b>
+</div>
+
+<div class="stat">
+<i class="fa-solid fa-trophy"></i>
+<p>پلەی ڕانک</p>
+<b id="myrank">-</b>
+</div>
+
+<div class="stat">
+<i class="fa-solid fa-bullseye"></i>
+<p>ئامانج</p>
+<b id="mygoal">33</b>
+</div>
+
+</div>
+
+</div>
+
+<div class="card" id="login">
+
+<h3>
+<i class="fa-solid fa-user-plus"></i>
+دروستکردنی ئەکاونت
+</h3>
+
+<input class="input" id="name" placeholder="ناوی بەکارهێنەر">
+
+<input class="input" id="pass" type="password" placeholder="وشەی نهێنی">
+
+<button class="btn" onclick="register()">
+<i class="fa-solid fa-user-plus"></i>
+دروستکردنی ئەکاونت
+</button>
+
+<button class="btn" onclick="loginUser()">
+<i class="fa-solid fa-right-to-bracket"></i>
+چوونە ژوورەوە
+</button>
+
+<p class="small">
+ئەکاونتەکان لەم مۆبایلەدا هەڵدەگیرێن.
+</p>
+
+</div>
+
+<div class="card" id="accountInfo" style="display:none">
+
+<h3>
+<i class="fa-solid fa-shield-halved"></i>
+ئەکاونتی تۆ
+</h3>
+
+<div class="item">
+<i class="fa-solid fa-user"></i>
+ناو: <b id="accountName"></b>
+</div>
+
+<button class="btn" onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i>
+چوونە دەرەوە
+</button>
+
+</div>
+
+</section>
+
+<!-- RANKING -->
+
+<section class="page" id="ranking">
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-trophy"></i>
+ڕانکی زیکر
+</h2>
+
+<p class="small">
+ڕانکی کەسان بەپێی ژمارەی زیکر
+</p>
+
+<div class="tabs">
+
+<button class="tab active" onclick="changeRank('daily',this)">
+<i class="fa-solid fa-calendar-day"></i>
+ڕۆژانە
+</button>
+
+<button class="tab" onclick="changeRank('weekly',this)">
+<i class="fa-solid fa-calendar-week"></i>
+هەفتانە
+</button>
+
+<button class="tab" onclick="changeRank('monthly',this)">
+<i class="fa-solid fa-calendar"></i>
+مانگانە
+</button>
+
+</div>
+
+</div>
+
+<div id="ranklist"></div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+<div class="card center">
+
+<div class="avatar" style="margin:auto">
+<i class="fa-solid fa-code"></i>
+</div>
+
+<h2 style="margin-top:20px">
+بەهرۆز بەهرام
+</h2>
+
+<p class="small">
+<i class="fa-solid fa-crown"></i>
+خاوەنی ئەپی TASBIH PRO
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+<i class="fa-solid fa-address-card"></i>
+دەربارەی خاوەن ئەپ
+</h3>
+
+<div class="item">
+<i class="fa-solid fa-user"></i>
+ناو: بەهرۆز بەهرام
+</div>
+
+<div class="item">
+<i class="fa-solid fa-cake-candles"></i>
+تەمەن: 13 ساڵ
+</div>
+
+<div class="item">
+<i class="fa-solid fa-laptop-code"></i>
+پیشە: فێرخواز و گەشەپێدەری ئەپ
+</div>
+
+<div class="item">
+<i class="fa-solid fa-rocket"></i>
+بەرهەم: ئەپی تەزبیح
+</div>
+
+</div>
+
+<div class="card center">
+
+<h3>
+<i class="fa-solid fa-circle-info"></i>
+دەربارەی ئەپ
+</h3>
+
+<p>
+ئەم ئەپە بۆ زیکر و تەزبیحی دیجیتاڵی دروستکراوە،
+بە ئامانجی ئاسانکردنی زیکر و ژماردنی تەسبیح.
+</p>
+
+<p class="small">
+TASBIH PRO © 2026
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<button class="active" onclick="page('home',this)">
+<span><i class="fa-solid fa-house"></i></span>
+سەرەکی
+</button>
+
+<button onclick="page('profile',this)">
+<span><i class="fa-solid fa-user"></i></span>
+پڕۆفایل
+</button>
+
+<button onclick="page('ranking',this)">
+<span><i class="fa-solid fa-trophy"></i></span>
+ڕانک
+</button>
+
+<button onclick="page('about',this)">
+<span><i class="fa-solid fa-circle-info"></i></span>
+دەربارە
+</button>
+
+</nav>
+
+<script>
+
+/* INITIAL DATA */
+
+let count = Number(localStorage.getItem("tasCount")) || 0;
+
+let target = Number(localStorage.getItem("tasTarget")) || 33;
+
+let currentZikr = localStorage.getItem("tasZikr") || "سُبْحَانَ اللَّهِ";
+
+let user = localStorage.getItem("tasUser") || "";
+
+let accounts = JSON.parse(
+localStorage.getItem("tasAccounts") || "{}"
+);
+
+let today = new Date().toLocaleDateString();
+
+let rankMode = "daily";
+
+/* 100 DEMO USERS */
+
+let names = [
+"Ahmed","Darin","Mohammed","Ali","Omar",
+"Yusuf","Khalid","Mustafa","Zaid","Aram",
+"Soran","Dilan","Karwan","Haval","Raman",
+"Alan","Azad","Shwan","Rebin","Kamal"
+];
+
+let fakeUsers = [];
+
+for(let i=0;i<100;i++){
+
+fakeUsers.push({
+
+name:names[i%20] + (i>=20 ? " "+(i+1) : ""),
+
+daily:Math.floor(Math.random()*5000)+100,
+
+weekly:Math.floor(Math.random()*25000)+1000,
+
+monthly:Math.floor(Math.random()*100000)+5000,
+
+total:Math.floor(Math.random()*500000)+10000
+
+});
+
+}
+
+/* NAVIGATION */
+
+function page(id,btn){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+if(id==="ranking") showRank();
+
+if(id==="profile") updateProfile();
+
+}
+
+/* TASBIH */
+
+function tasbih(){
+
+count++;
+
+if(user && accounts[user]){
+
+let a=accounts[user];
+
+if(a.date!==today){
+
+a.date=today;
+a.daily=0;
+
+}
+
+a.daily++;
+a.total++;
+
+saveAccounts();
+
+}
+
+localStorage.setItem("tasCount",count);
+
+update();
+
+if(navigator.vibrate){
+navigator.vibrate(30);
+}
+
+if(count===target){
+alert("ما شاء الله! ئامانجەکەت تەواو بوو 📿");
+}
+
+}
+
+/* UPDATE */
+
+function update(){
+
+document.getElementById("count").textContent=count;
+
+document.getElementById("target").textContent=target;
+
+document.getElementById("bar").style.width=
+Math.min(count/target*100,100)+"%";
+
+document.getElementById("mygoal").textContent=target;
+
+document.getElementById("zikr").textContent=currentZikr;
+
+if(user && accounts[user]){
+
+document.getElementById("mycount").textContent=
+accounts[user].daily;
+
+document.getElementById("mytotal").textContent=
+accounts[user].total;
+
+}
+
+localStorage.setItem("tasCount",count);
+
+localStorage.setItem("tasTarget",target);
+
+localStorage.setItem("tasZikr",currentZikr);
+
+}
+
+/* RESET */
+
+function resetCount(){
+
+if(confirm("دڵنیایت دەتەوێ ژمارەکە سفر بکەیتەوە؟")){
+
+count=0;
+update();
+
+}
+
+}
+
+/* GOAL */
+
+function setGoal(){
+
+let g=prompt("ئامانج بنووسە (33،99،100،1000)",target);
+
+if(g && Number(g)>0){
+
+target=Number(g);
+update();
+
+}
+
+}
+
+/* CHANGE ZIKR */
+
+function chooseZikr(z){
+
+currentZikr=z;
+
+document.getElementById("zikr").textContent=z;
+
+count=0;
+
+update();
+
+}
+
+/* REGISTER */
+
+function register(){
+
+let n=document.getElementById("name").value.trim();
+
+let p=document.getElementById("pass").value;
+
+if(!n || !p){
+
+alert("ناو و وشەی نهێنی بنووسە");
+return;
+
+}
+
+if(accounts[n]){
+
+alert("ئەم ناوە پێشتر هەیە");
+return;
+
+}
+
+accounts[n]={
+
+password:p,
+daily:0,
+weekly:0,
+monthly:0,
+total:0,
+date:today
+
+};
+
+user=n;
+
+localStorage.setItem("tasUser",user);
+
+saveAccounts();
+
+alert("ئەکاونتەکەت دروستکرا!");
+
+updateProfile();
+
+}
+
+/* LOGIN */
+
+function loginUser(){
+
+let n=document.getElementById("name").value.trim();
+
+let p=document.getElementById("pass").value;
+
+if(accounts[n] && accounts[n].password===p){
+
+user=n;
+
+localStorage.setItem("tasUser",user);
+
+alert("بەخێربێیت!");
+
+updateProfile();
+
+}else{
+
+alert("ناو یان وشەی نهێنی هەڵەیە");
+
+}
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+user="";
+
+localStorage.removeItem("tasUser");
+
+updateProfile();
+
+alert("چوویتە دەرەوە");
+
+}
+
+/* SAVE */
+
+function saveAccounts(){
+
+localStorage.setItem("tasAccounts",JSON.stringify(accounts));
+
+}
+
+/* PROFILE */
+
+function updateProfile(){
+
+document.getElementById("username").textContent=
+user || "میوان";
+
+document.getElementById("login").style.display=
+user ? "none" : "block";
+
+document.getElementById("accountInfo").style.display=
+user ? "block" : "none";
+
+document.getElementById("accountName").textContent=
+user || "";
+
+document.getElementById("avatar").innerHTML=
+user ? user[0].toUpperCase() : '<i class="fa-solid fa-user"></i>';
+
+if(user && accounts[user]){
+
+document.getElementById("mycount").textContent=
+accounts[user].daily;
+
+document.getElementById("mytotal").textContent=
+accounts[user].total;
+
+}
+
+showRank();
+
+}
+
+/* RANK TABS */
+
+function changeRank(mode,btn){
+
+rankMode=mode;
+
+document.querySelectorAll(".tab").forEach(b=>{
+b.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+showRank();
+
+}
+
+/* RANKING */
+
+function showRank(){
+
+let arr=fakeUsers.map(u=>({
+
+name:u.name,
+daily:u.daily,
+weekly:u.weekly,
+monthly:u.monthly,
+total:u.total,
+fake:true
+
+}));
+
+Object.keys(accounts).forEach(n=>{
+
+let a=accounts[n];
+
+arr.push({
+
+name:n,
+daily:a.daily,
+weekly:a.weekly,
+monthly:a.monthly,
+total:a.total,
+fake:false
+
+});
+
+});
+
+arr.sort((a,b)=>b[rankMode]-a[rankMode]);
+
+let html=`
+
+<div class="card">
+
+<div class="top3">
+
+<div class="top-user second">
+
+<div class="crown">🥈</div>
+
+<div class="top-avatar">
+<i class="fa-solid fa-user"></i>
+</div>
+
+<div class="top-name">${arr[1].name}</div>
+
+<div class="top-count">
+${arr[1][rankMode].toLocaleString()}
+</div>
+
+</div>
+
+<div class="top-user first">
+
+<div class="crown">👑🥇</div>
+
+<div class="top-avatar">
+<i class="fa-solid fa-trophy"></i>
+</div>
+
+<div class="top-name">${arr[0].name}</div>
+
+<div class="top-count">
+${arr[0][rankMode].toLocaleString()}
+</div>
+
+</div>
+
+<div class="top-user third">
+
+<div class="crown">🥉</div>
+
+<div class="top-avatar">
+<i class="fa-solid fa-user"></i>
+</div>
+
+<div class="top-name">${arr[2].name}</div>
+
+<div class="top-count">
+${arr[2][rankMode].toLocaleString()}
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+arr.forEach((u,i)=>{
+
+if(i<3)return;
+
+html+=`
+
+<div class="item rank">
+
+<div style="display:flex;align-items:center;gap:12px">
+
+<div class="ranknum">${i+1}</div>
+
+<div>
+
+<b>
+<i class="fa-solid fa-user"></i>
+${u.name}
+</b>
+
+<p class="small">
+زیکری ${rankMode==="daily"?"ڕۆژانە":rankMode==="weekly"?"هەفتانە":"مانگانە"}
+</p>
+
+</div>
+
+</div>
+
+<div>
+
+<b>${u[rankMode].toLocaleString()}</b>
+
+${u.fake ? "<div class='fake'>DEMO</div>" : ""}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("ranklist").innerHTML=html;
+
+if(user){
+
+let myIndex=arr.findIndex(u=>u.name===user);
+
+document.getElementById("myrank").textContent=
+myIndex>=0 ? myIndex+1 : "-";
+
+}
+
+}
+
+/* DEMO COUNTERS UPDATE */
+
+setInterval(()=>{
+
+fakeUsers.forEach(u=>{
+
+u.daily+=Math.floor(Math.random()*20)+1;
+
+u.weekly+=Math.floor(Math.random()*35)+1;
+
+u.monthly+=Math.floor(Math.random()*50)+1;
+
+u.total+=Math.floor(Math.random()*70)+1;
+
+});
+
+if(document.getElementById("ranking").classList.contains("active")){
+
+showRank();
+
+}
+
+},5000);
+
+/* START */
+
+updateProfile();
+update();
+showRank();
+
+</script>
+
+</body>
+</html>
