@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
@@ -397,6 +396,37 @@ nav span {
   }
 }
 
+/* زیکری سەر شاشە */
+.float-zikr{position:fixed;left:0;right:0;top:40%;text-align:center;font-size:38px;font-weight:bold;color:#ffdc8a;text-shadow:0 2px 12px #000;pointer-events:none;opacity:0;z-index:20}
+.float-zikr.show{animation:floatZikr 1s ease-out forwards}
+@keyframes floatZikr{0%{opacity:0;transform:translateY(30px)}20%{opacity:1;transform:translateY(0)}60%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.support-btn{background:linear-gradient(#fadc8c,#e8b04a);color:#0a2e27;border:0;border-radius:30px;
+  padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer}
+.s-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;
+  justify-content:center;padding:20px;z-index:9999}
+.s-overlay[hidden]{display:none}
+.s-card{background:#0d3b33;color:#fff;border:2px solid #e8c068;border-radius:20px;
+  padding:22px;max-width:360px;width:100%;text-align:center}
+.s-card h3{margin:0 0 8px;color:#f6cc6e}
+.s-card p{margin:0 0 14px;line-height:1.7;font-size:14px}
+.s-id{background:#fff;color:#0a2e27;border-radius:12px;padding:12px;font-size:20px;
+  font-weight:700;letter-spacing:1px;direction:ltr;user-select:all;word-break:break-all}
+.s-copy{margin-top:10px;background:#e8b04a;color:#0a2e27;border:0;border-radius:24px;
+  padding:10px 24px;font-weight:700;cursor:pointer}
+.s-msg{display:block;min-height:18px;margin-top:6px;color:#9be3c7}
+.s-steps{text-align:right;font-size:14px;line-height:1.9;margin:10px 0 14px;padding-right:20px}
+.s-close{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:24px;
+  padding:8px 22px;cursor:pointer}
+
+/* ===== ناوە جوانەکانی خودا (بەشی نوێ) ===== */
+.n-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.n-card{background:#102c25;border:1px solid #21483b;border-radius:16px;padding:16px 8px 12px;
+  text-align:center;position:relative}
+.n-num{position:absolute;top:8px;right:10px;font-size:12px;color:#5ee7b5;opacity:.85}
+.n-ar{font-size:26px;color:#ffdc8a;margin:8px 0 6px;line-height:1.6}
+.n-ku{font-size:13px;line-height:1.6;color:#c6ddd2}
+.input{-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none;font-size:16px}
+.n-empty{grid-column:1/-1;text-align:center;color:#91ad9e;padding:20px}
 </style>
 </head>
 
@@ -498,6 +528,26 @@ nav span {
 
 </div>
 
+<!-- ===== دوگمەی پشتگیری ===== -->
+<button id="supportBtn" class="support-btn">💛 پشتگیری بکە</button>
+
+<div id="supportModal" class="s-overlay" hidden>
+  <div class="s-card" dir="rtl">
+    <h3>پشتگیری ئەپەکە</h3>
+    <p>ئەگەر ئەپەکە بە دڵت بوو، پشتگیرییەکی بچووک یارمەتیمان دەدات بەردەوام بین. سوپاس 🤍</p>
+
+    <div class="s-id" id="fibId">@bahroz090</div>
+    <button id="copyBtn" class="s-copy">کۆپی ویزەری تێلیکرام</button>
+    <small id="copyMsg" class="s-msg"></small>
+
+   <ol class="s-steps">
+     <li>نامە بۆ ئەو تیلێگرامە بنێرە</li>
+     <li>جوابتان دەدەینەوە و  ژمارەی موبایل دەنێرین بۆ ناردنی پارە</li>
+   </ol>
+
+    <button id="closeBtn" class="s-close">داخستن</button>
+  </div>
+</div>
 </section>
 
 <!-- PROFILE -->
@@ -680,11 +730,6 @@ nav span {
 </div>
 
 <div class="item">
-<i class="fa-solid fa-cake-candles"></i>
-تەمەن: 13 ساڵ
-</div>
-
-<div class="item">
 <i class="fa-solid fa-laptop-code"></i>
 پیشە: فێرخواز و گەشەپێدەری ئەپ
 </div>
@@ -716,7 +761,28 @@ TASBIH PRO © 2026
 
 </section>
 
+<!-- NAMES (بەشی نوێ: ناوە جوانەکانی خودا) -->
+
+<section class="page" id="names">
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-star-and-crescent"></i>
+ناوە جوانەکانی خودا
+</h2>
+
+<input class="input" id="nSearch" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="بگەڕێ بە عەرەبی یان کوردی...">
+
 </div>
+
+<div id="nList" class="n-list"></div>
+
+</section>
+
+</div>
+
+<div class="float-zikr" id="floatZikr"></div>
 
 <!-- NAVIGATION -->
 
@@ -740,6 +806,11 @@ TASBIH PRO © 2026
 <button onclick="page('about',this)">
 <span><i class="fa-solid fa-circle-info"></i></span>
 دەربارە
+</button>
+
+<button onclick="page('names',this)">
+<span><i class="fa-solid fa-star-and-crescent"></i></span>
+ناوەکان
 </button>
 
 </nav>
@@ -813,6 +884,8 @@ if(id==="ranking") showRank();
 
 if(id==="profile") updateProfile();
 
+window.scrollTo(0,0);
+
 }
 
 /* TASBIH */
@@ -820,6 +893,12 @@ if(id==="profile") updateProfile();
 function tasbih(){
 
 count++;
+
+let f=document.getElementById("floatZikr");
+f.textContent=currentZikr;
+f.classList.remove("show");
+void f.offsetWidth;
+f.classList.add("show");
 
 if(user && accounts[user]){
 
@@ -1242,12 +1321,156 @@ showRank();
 
 },5000);
 
+/* ===== ناوە جوانەکانی خودا ===== */
+
+const NAMES = [
+['الرحمن','زۆر میهرەبان (بۆ هەموو دروستکراوان)'],
+['الرحيم','بەبەزەیی (بۆ بڕواداران)'],
+['الملك','پادشا و خاوەن دەسەڵات'],
+['القدوس','پاک و بێ کەموکوڕی'],
+['السلام','سەلامەتی و ئاشتیبەخش'],
+['المؤمن','ئاسایشبەخش'],
+['المهيمن','چاودێر و پارێزەر'],
+['العزيز','باڵادەست و بەتوانا'],
+['الجبار','بەهێز و چاککەرەوە'],
+['المتكبر','بەشکۆ و مەزن'],
+['الخالق','دروستکەر'],
+['البارئ','پەیداکەر'],
+['المصور','شێوەدەر'],
+['الغفار','زۆر لێخۆشبوو'],
+['القهار','زاڵ بەسەر هەموو شتێکدا'],
+['الوهاب','زۆر بەخشەر'],
+['الرزاق','ڕزقدەر'],
+['الفتاح','دەرگاکەرەوە و سەرخەر'],
+['العليم','زۆر زانا'],
+['القابض','تەنگکەرەوە'],
+['الباسط','فراوانکەر'],
+['الخافض','نزمکەر'],
+['الرافع','بەرزکەر'],
+['المعز','شکۆدەر'],
+['المذل','سەرشۆڕکەر'],
+['السميع','بیسەر'],
+['البصير','بینەر'],
+['الحكم','دادوەر'],
+['العدل','دادپەروەر'],
+['اللطيف','نەرم و ورد'],
+['الخبير','ئاگادار'],
+['الحليم','لێبوورد و ئارام'],
+['العظيم','مەزن'],
+['الغفور','زۆر لێخۆشبوو'],
+['الشكور','پاداشتدەری زۆر'],
+['العلي','بەرز'],
+['الكبير','گەورە'],
+['الحفيظ','پارێزەر'],
+['المقيت','بەهێزدەر و ڕزقدەر'],
+['الحسيب','حیسابوەرگر و بەسبوو'],
+['الجليل','بەشکۆ'],
+['الكريم','بەخشندە'],
+['الرقيب','چاودێر'],
+['المجيب','وەڵامدەرەوە'],
+['الواسع','فراوان'],
+['الحكيم','دانا'],
+['الودود','خۆشەویست و خۆشەویستکەر'],
+['المجيد','شکۆدار'],
+['الباعث','زیندووکەرەوە'],
+['الشهيد','شایەت'],
+['الحق','ڕاستی'],
+['الوكيل','پشتیوان'],
+['القوي','بەهێز'],
+['المتين','پتەو'],
+['الولي','دۆست و پشتیوان'],
+['الحميد','ستایشکراو'],
+['المحصي','ژمێرەر'],
+['المبدئ','دەستپێکەر'],
+['المعيد','گەڕێنەرەوە'],
+['المحيي','ژیاندەر'],
+['المميت','مردندەر'],
+['الحي','زیندوو'],
+['القيوم','هەمیشە بەڕێوەبەر'],
+['الواجد','دۆزەرەوە'],
+['الماجد','شکۆدار'],
+['الواحد','تاک'],
+['الأحد','یەکتا'],
+['الصمد','بێ پێویست، هەموو پێویستییەک بۆ ئەوە دەگەڕێتەوە'],
+['القادر','توانا'],
+['المقتدر','بەتوانای تەواو'],
+['المقدم','پێشخەر'],
+['المؤخر','دواخەر'],
+['الأول','یەکەم'],
+['الآخر','کۆتایی'],
+['الظاهر','ئاشکرا'],
+['الباطن','شاراوە'],
+['الوالي','بەڕێوەبەر'],
+['المتعالي','بەرزتر لە هەموو شتێک'],
+['البر','چاکەکار'],
+['التواب','تەوبەوەرگر'],
+['المنتقم','تۆڵەسێنەر لە سەتەمکاران'],
+['العفو','لێخۆشبوو'],
+['الرؤوف','زۆر بەبەزەیی'],
+['مالك الملك','خاوەنی هەموو دەسەڵات'],
+['ذو الجلال والإكرام','خاوەن شکۆ و بەخشندەیی'],
+['المقسط','دادپەروەر'],
+['الجامع','کۆکەرەوە'],
+['الغني','بێ نیاز'],
+['المغني','بێ نیازکەر'],
+['المانع','ڕێگر'],
+['الضار','زیانگەیەنەر (بە حیکمەت)'],
+['النافع','سوودگەیەنەر'],
+['النور','ڕووناکی'],
+['الهادي','ڕێنیشاندەر'],
+['البديع','داهێنەر'],
+['الباقي','هەمیشەیی'],
+['الوارث','میراتگر'],
+['الرشيد','ڕێنماییکەر'],
+['الصبور','ئارامگر']
+];
+
+function renderNames(filter){
+  const q=(filter||'').trim();
+  const box=document.getElementById('nList');
+  box.innerHTML='';
+  let shown=0;
+  NAMES.forEach(([ar,ku],i)=>{
+    if(q&&!ar.includes(q)&&!ku.includes(q))return;
+    const d=document.createElement('div');
+    d.className='n-card';
+    d.innerHTML='<span class="n-num">'+(i+1)+'</span><div class="n-ar">'+ar+'</div><div class="n-ku">'+ku+'</div>';
+    box.appendChild(d);
+    shown++;
+  });
+  if(!shown) box.innerHTML='<div class="n-empty">هیچ ئەنجامێک نەدۆزرایەوە</div>';
+}
+['input','keyup','change','compositionend'].forEach(function(ev){
+  document.getElementById('nSearch').addEventListener(ev,function(e){renderNames(e.target.value)});
+});
+
 /* START */
 
 updateProfile();
 update();
 showRank();
+renderNames();
+(function () {
+  const modal = document.getElementById('supportModal');
+  const msg = document.getElementById('copyMsg');
 
+  document.getElementById('supportBtn').onclick = () => { msg.textContent = ''; modal.hidden = false; };
+  document.getElementById('closeBtn').onclick = () => { modal.hidden = true; };
+  modal.onclick = (e) => { if (e.target === modal) modal.hidden = true; };
+
+  document.getElementById('copyBtn').onclick = async () => {
+    const text = document.getElementById('fibId').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      // پلانی یەدەگ بۆ WebView
+      const t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    msg.textContent = '✓ کۆپی کرا';
+  };
+})();
 </script>
 
 </body>
